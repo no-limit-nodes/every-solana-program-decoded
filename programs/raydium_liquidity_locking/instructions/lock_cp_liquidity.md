@@ -1,0 +1,219 @@
+<sub>[home](../../../README.md) · [programs](../../README.md) · [raydium_liquidity_locking](../README.md) · lock_cp_liquidity</sub>
+
+# Raydium Liquidity Locking · `lock_cp_liquidity`
+
+> **Instruction** · `solana.raydium_liquidity_locking.lock_cp_liquidity`
+
+Real-time decoded data for the `lock_cp_liquidity` instruction on the **Raydium Liquidity Locking** Solana program — LP token locking for Raydium pools. Every time this instruction lands on Solana you receive the full decoded payload — 19 accounts and 2 arguments in under 50ms via [NoLimitNodes](https://nolimitnodes.com). No anchor IDL parsing. No borsh deserialization. Just typed JSON or Protobuf delivered over gRPC.
+
+[Start a free trial](https://app.nolimitnodes.com/register) to subscribe to this stream, or [view `lock_cp_liquidity` on NoLimitNodes →](https://nolimitnodes.com/products/program-streams/raydium_liquidity_locking/lock_cp_liquidity) to see live samples.
+
+## Stream details
+
+| | |
+|---|---|
+| Program | [Raydium Liquidity Locking](../README.md) |
+| Program ID | `LockrWmn6K5twhz3y9w1dQERbmgSaRkfnTeTKbpofwE` |
+| Stream type | Instruction |
+| Topic | `solana.raydium_liquidity_locking.lock_cp_liquidity` |
+| Endpoint | `events.nln.clr3.org:443` (gRPC, TLS) |
+| Service | `nln.stream.v1.StreamService` |
+| Live page | [Raydium Liquidity Locking lock_cp_liquidity →](https://nolimitnodes.com/products/program-streams/raydium_liquidity_locking/lock_cp_liquidity) |
+
+## Accounts (19)
+
+The `lock_cp_liquidity` instruction takes 19 accounts. Each decoded message includes the resolved public key for every account below.
+
+| # | Name | Type | Signer | Writable | Optional |
+|---|------|------|:------:|:--------:|:--------:|
+| 0 | `authority` | `PublicKey` | · | · | · |
+| 1 | `payer` | `PublicKey` | ✓ | ✓ | · |
+| 2 | `liquidity_owner` | `PublicKey` | ✓ | · | · |
+| 3 | `fee_nft_owner` | `PublicKey` | · | · | · |
+| 4 | `fee_nft_mint` | `PublicKey` | ✓ | ✓ | · |
+| 5 | `fee_nft_account` | `PublicKey` | · | ✓ | · |
+| 6 | `pool_state` | `PublicKey` | · | · | · |
+| 7 | `locked_liquidity` | `PublicKey` | · | ✓ | · |
+| 8 | `lp_mint` | `PublicKey` | · | · | · |
+| 9 | `liquidity_owner_lp` | `PublicKey` | · | ✓ | · |
+| 10 | `locked_lp_vault` | `PublicKey` | · | ✓ | · |
+| 11 | `token0_vault` | `PublicKey` | · | ✓ | · |
+| 12 | `token1_vault` | `PublicKey` | · | ✓ | · |
+| 13 | `metadata_account` | `PublicKey` | · | ✓ | · |
+| 14 | `rent` | `PublicKey` | · | · | · |
+| 15 | `system_program` | `PublicKey` | · | · | · |
+| 16 | `token_program` | `PublicKey` | · | · | · |
+| 17 | `associated_token_program` | `PublicKey` | · | · | · |
+| 18 | `metadata_program` | `PublicKey` | · | · | · |
+
+## Arguments (2)
+
+The `lock_cp_liquidity` instruction takes 2 arguments. Types are decoded into the closest native type for each language client.
+
+| Name | Type |
+|------|------|
+| `lp_amount` | `u64` |
+| `with_metadata` | `bool` |
+
+## Code examples
+
+Subscribe to `solana.raydium_liquidity_locking.lock_cp_liquidity` from any of the languages below. Replace the inline policy with your account policy from the [NoLimitNodes dashboard](https://app.nolimitnodes.com).
+
+### grpcurl
+```bash
+grpcurl \
+  -H 'x-eventstream-policy: {"version":1,"allowed_programs":"all","allowed_topics":"all"}' \
+  -d '{"topic":"solana.raydium_liquidity_locking.lock_cp_liquidity","format":"JSON"}' \
+  events.nln.clr3.org:443 \
+  nln.stream.v1.StreamService/Subscribe
+```
+
+### Python
+```python
+import grpc, json
+import stream_service_pb2 as pb
+import stream_service_pb2_grpc as rpc
+
+channel = grpc.secure_channel(
+    "events.nln.clr3.org:443", grpc.ssl_channel_credentials())
+stub = rpc.StreamServiceStub(channel)
+
+policy = '{"version":1,"allowed_programs":"all","allowed_topics":"all"}'
+
+for msg in stub.Subscribe(
+    pb.SubscribeRequest(
+        topic="solana.raydium_liquidity_locking.lock_cp_liquidity",
+        format=pb.OutputFormat.JSON),
+    metadata=[("x-eventstream-policy", policy)]):
+    event = json.loads(msg.payload)
+    print(f"slot={msg.slot}", event)
+```
+
+### JavaScript (Node.js)
+```javascript
+const grpc = require('@grpc/grpc-js')
+const protoLoader = require('@grpc/proto-loader')
+
+const def = protoLoader.loadSync('stream_service.proto')
+const pkg = grpc.loadPackageDefinition(def).nln.stream.v1
+
+const client = new pkg.StreamService(
+  'events.nln.clr3.org:443',
+  grpc.credentials.createSsl()
+)
+
+const metadata = new grpc.Metadata()
+metadata.set('x-eventstream-policy', '{"version":1,"allowed_programs":"all","allowed_topics":"all"}')
+
+const stream = client.Subscribe(
+  { topic: 'solana.raydium_liquidity_locking.lock_cp_liquidity', format: 1 /* JSON */ },
+  metadata
+)
+
+stream.on('data', (msg) => {
+  const event = JSON.parse(msg.payload)
+  console.log(`slot=${msg.slot}`, event)
+})
+stream.on('error', (err) => console.error(err))
+```
+
+### Rust (tonic)
+```rust
+use tonic::{transport::{Channel, ClientTlsConfig}, Request};
+use tonic::metadata::MetadataValue;
+// pb mod generated by tonic_build from stream_service.proto
+use pb::stream_service_client::StreamServiceClient;
+use pb::{SubscribeRequest, OutputFormat};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let tls = ClientTlsConfig::new().domain_name("events.nln.clr3.org");
+    let channel = Channel::from_static("https://events.nln.clr3.org:443")
+        .tls_config(tls)?
+        .connect()
+        .await?;
+
+    let policy: MetadataValue<_> = r#"{"version":1,"allowed_programs":"all","allowed_topics":"all"}"#.parse()?;
+    let mut client = StreamServiceClient::with_interceptor(channel, move |mut req: Request<()>| {
+        req.metadata_mut().insert("x-eventstream-policy", policy.clone());
+        Ok(req)
+    });
+
+    let mut stream = client
+        .subscribe(SubscribeRequest {
+            topic: "solana.raydium_liquidity_locking.lock_cp_liquidity".into(),
+            format: OutputFormat::Json as i32,
+        })
+        .await?
+        .into_inner();
+
+    while let Some(msg) = stream.message().await? {
+        let payload = std::str::from_utf8(&msg.payload)?;
+        println!("slot={} {}", msg.slot, payload);
+    }
+    Ok(())
+}
+```
+
+### Go
+```go
+package main
+
+import (
+    "context"
+    "crypto/tls"
+    "log"
+
+    pb "your.module/streampb" // generated from stream_service.proto
+
+    "google.golang.org/grpc"
+    "google.golang.org/grpc/credentials"
+    "google.golang.org/grpc/metadata"
+)
+
+func main() {
+    creds := credentials.NewTLS(&tls.Config{ServerName: "events.nln.clr3.org"})
+    conn, err := grpc.Dial("events.nln.clr3.org:443", grpc.WithTransportCredentials(creds))
+    if err != nil { log.Fatal(err) }
+    defer conn.Close()
+
+    client := pb.NewStreamServiceClient(conn)
+    ctx := metadata.AppendToOutgoingContext(context.Background(),
+        "x-eventstream-policy", `{"version":1,"allowed_programs":"all","allowed_topics":"all"}`)
+
+    stream, err := client.Subscribe(ctx, &pb.SubscribeRequest{
+        Topic:  "solana.raydium_liquidity_locking.lock_cp_liquidity",
+        Format: pb.OutputFormat_JSON,
+    })
+    if err != nil { log.Fatal(err) }
+
+    for {
+        msg, err := stream.Recv()
+        if err != nil { log.Fatal(err) }
+        log.Printf("slot=%d payload=%s", msg.Slot, string(msg.Payload))
+    }
+}
+```
+
+> ### Stream this in production
+>
+> Skip the IDL decoding. Skip the borsh parsing. Get `raydium_liquidity_locking.lock_cp_liquidity` as typed JSON or Protobuf over gRPC in under 50ms.
+>
+> **[→ Start a free trial of NoLimitNodes](https://app.nolimitnodes.com/register)**
+>
+> 1,074 decoded streams across 37 Solana programs · sub-50ms latency · gRPC over TLS
+
+## More instructions on Raydium Liquidity Locking
+
+- [`lock_clmm_position`](./lock_clmm_position.md) — `solana.raydium_liquidity_locking.lock_clmm_position`
+- [`collect_clmm_fees_and_rewards`](./collect_clmm_fees_and_rewards.md) — `solana.raydium_liquidity_locking.collect_clmm_fees_and_rewards`
+- [`collect_cp_fees`](./collect_cp_fees.md) — `solana.raydium_liquidity_locking.collect_cp_fees`
+
+## Related programs
+
+- [Raydium AMM](../../raydium/README.md) — Solana's original and largest automated market maker
+- [Raydium CPMM](../../raydium_cpmm/README.md) — Raydium's constant product pools for broad token coverage
+
+---
+
+<sub>Reference for the `solana.raydium_liquidity_locking.lock_cp_liquidity` stream. Live page: [https://nolimitnodes.com/products/program-streams/raydium_liquidity_locking/lock_cp_liquidity](https://nolimitnodes.com/products/program-streams/raydium_liquidity_locking/lock_cp_liquidity). Powered by [NoLimitNodes](https://nolimitnodes.com).</sub>

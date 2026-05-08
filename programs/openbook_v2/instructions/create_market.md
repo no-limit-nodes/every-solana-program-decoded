@@ -1,0 +1,232 @@
+<sub>[home](../../../README.md) · [programs](../../README.md) · [openbook_v2](../README.md) · create_market</sub>
+
+# OpenBook V2 · `create_market`
+
+> **Instruction** · `solana.openbook_v2.create_market`
+
+Real-time decoded data for the `create_market` instruction on the **OpenBook V2** Solana program — On-chain central limit order book for Solana. Every time this instruction lands on Solana you receive the full decoded payload — 21 accounts and 8 arguments in under 50ms via [NoLimitNodes](https://nolimitnodes.com). No anchor IDL parsing. No borsh deserialization. Just typed JSON or Protobuf delivered over gRPC.
+
+[Start a free trial](https://app.nolimitnodes.com/register) to subscribe to this stream, or [view `create_market` on NoLimitNodes →](https://nolimitnodes.com/products/program-streams/openbook_v2/create_market) to see live samples.
+
+## Stream details
+
+| | |
+|---|---|
+| Program | [OpenBook V2](../README.md) |
+| Program ID | `opnb2LAfJYbRMAHHvqjCwQxanZn7ReEHp1k81EohpZb` |
+| Stream type | Instruction |
+| Topic | `solana.openbook_v2.create_market` |
+| Endpoint | `events.nln.clr3.org:443` (gRPC, TLS) |
+| Service | `nln.stream.v1.StreamService` |
+| Live page | [OpenBook V2 create_market →](https://nolimitnodes.com/products/program-streams/openbook_v2/create_market) |
+
+## Accounts (21)
+
+The `create_market` instruction takes 21 accounts. Each decoded message includes the resolved public key for every account below.
+
+| # | Name | Type | Signer | Writable | Optional |
+|---|------|------|:------:|:--------:|:--------:|
+| 0 | `market` | `PublicKey` | ✓ | ✓ | · |
+| 1 | `market_authority` | `PublicKey` | · | · | · |
+| 2 | `bids` | `PublicKey` | · | ✓ | · |
+| 3 | `asks` | `PublicKey` | · | ✓ | · |
+| 4 | `event_heap` | `PublicKey` | · | ✓ | · |
+| 5 | `payer` | `PublicKey` | ✓ | ✓ | · |
+| 6 | `market_base_vault` | `PublicKey` | · | ✓ | · |
+| 7 | `market_quote_vault` | `PublicKey` | · | ✓ | · |
+| 8 | `base_mint` | `PublicKey` | · | · | · |
+| 9 | `quote_mint` | `PublicKey` | · | · | · |
+| 10 | `system_program` | `PublicKey` | · | · | · |
+| 11 | `token_program` | `PublicKey` | · | · | · |
+| 12 | `associated_token_program` | `PublicKey` | · | · | · |
+| 13 | `oracle_a` | `PublicKey` | · | · | ✓ |
+| 14 | `oracle_b` | `PublicKey` | · | · | ✓ |
+| 15 | `collect_fee_admin` | `PublicKey` | · | · | · |
+| 16 | `open_orders_admin` | `PublicKey` | · | · | ✓ |
+| 17 | `consume_events_admin` | `PublicKey` | · | · | ✓ |
+| 18 | `close_market_admin` | `PublicKey` | · | · | ✓ |
+| 19 | `event_authority` | `PublicKey` | · | · | · |
+| 20 | `program` | `PublicKey` | · | · | · |
+
+## Arguments (8)
+
+The `create_market` instruction takes 8 arguments. Types are decoded into the closest native type for each language client.
+
+| Name | Type |
+|------|------|
+| `name` | `String` |
+| `conf_filter` | `f32` |
+| `max_staleness_slots` | `Option<u32>` |
+| `quote_lot_size` | `i64` |
+| `base_lot_size` | `i64` |
+| `maker_fee` | `i64` |
+| `taker_fee` | `i64` |
+| `time_expiry` | `i64` |
+
+## Code examples
+
+Subscribe to `solana.openbook_v2.create_market` from any of the languages below. Replace the inline policy with your account policy from the [NoLimitNodes dashboard](https://app.nolimitnodes.com).
+
+### grpcurl
+```bash
+grpcurl \
+  -H 'x-eventstream-policy: {"version":1,"allowed_programs":"all","allowed_topics":"all"}' \
+  -d '{"topic":"solana.openbook_v2.create_market","format":"JSON"}' \
+  events.nln.clr3.org:443 \
+  nln.stream.v1.StreamService/Subscribe
+```
+
+### Python
+```python
+import grpc, json
+import stream_service_pb2 as pb
+import stream_service_pb2_grpc as rpc
+
+channel = grpc.secure_channel(
+    "events.nln.clr3.org:443", grpc.ssl_channel_credentials())
+stub = rpc.StreamServiceStub(channel)
+
+policy = '{"version":1,"allowed_programs":"all","allowed_topics":"all"}'
+
+for msg in stub.Subscribe(
+    pb.SubscribeRequest(
+        topic="solana.openbook_v2.create_market",
+        format=pb.OutputFormat.JSON),
+    metadata=[("x-eventstream-policy", policy)]):
+    event = json.loads(msg.payload)
+    print(f"slot={msg.slot}", event)
+```
+
+### JavaScript (Node.js)
+```javascript
+const grpc = require('@grpc/grpc-js')
+const protoLoader = require('@grpc/proto-loader')
+
+const def = protoLoader.loadSync('stream_service.proto')
+const pkg = grpc.loadPackageDefinition(def).nln.stream.v1
+
+const client = new pkg.StreamService(
+  'events.nln.clr3.org:443',
+  grpc.credentials.createSsl()
+)
+
+const metadata = new grpc.Metadata()
+metadata.set('x-eventstream-policy', '{"version":1,"allowed_programs":"all","allowed_topics":"all"}')
+
+const stream = client.Subscribe(
+  { topic: 'solana.openbook_v2.create_market', format: 1 /* JSON */ },
+  metadata
+)
+
+stream.on('data', (msg) => {
+  const event = JSON.parse(msg.payload)
+  console.log(`slot=${msg.slot}`, event)
+})
+stream.on('error', (err) => console.error(err))
+```
+
+### Rust (tonic)
+```rust
+use tonic::{transport::{Channel, ClientTlsConfig}, Request};
+use tonic::metadata::MetadataValue;
+// pb mod generated by tonic_build from stream_service.proto
+use pb::stream_service_client::StreamServiceClient;
+use pb::{SubscribeRequest, OutputFormat};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let tls = ClientTlsConfig::new().domain_name("events.nln.clr3.org");
+    let channel = Channel::from_static("https://events.nln.clr3.org:443")
+        .tls_config(tls)?
+        .connect()
+        .await?;
+
+    let policy: MetadataValue<_> = r#"{"version":1,"allowed_programs":"all","allowed_topics":"all"}"#.parse()?;
+    let mut client = StreamServiceClient::with_interceptor(channel, move |mut req: Request<()>| {
+        req.metadata_mut().insert("x-eventstream-policy", policy.clone());
+        Ok(req)
+    });
+
+    let mut stream = client
+        .subscribe(SubscribeRequest {
+            topic: "solana.openbook_v2.create_market".into(),
+            format: OutputFormat::Json as i32,
+        })
+        .await?
+        .into_inner();
+
+    while let Some(msg) = stream.message().await? {
+        let payload = std::str::from_utf8(&msg.payload)?;
+        println!("slot={} {}", msg.slot, payload);
+    }
+    Ok(())
+}
+```
+
+### Go
+```go
+package main
+
+import (
+    "context"
+    "crypto/tls"
+    "log"
+
+    pb "your.module/streampb" // generated from stream_service.proto
+
+    "google.golang.org/grpc"
+    "google.golang.org/grpc/credentials"
+    "google.golang.org/grpc/metadata"
+)
+
+func main() {
+    creds := credentials.NewTLS(&tls.Config{ServerName: "events.nln.clr3.org"})
+    conn, err := grpc.Dial("events.nln.clr3.org:443", grpc.WithTransportCredentials(creds))
+    if err != nil { log.Fatal(err) }
+    defer conn.Close()
+
+    client := pb.NewStreamServiceClient(conn)
+    ctx := metadata.AppendToOutgoingContext(context.Background(),
+        "x-eventstream-policy", `{"version":1,"allowed_programs":"all","allowed_topics":"all"}`)
+
+    stream, err := client.Subscribe(ctx, &pb.SubscribeRequest{
+        Topic:  "solana.openbook_v2.create_market",
+        Format: pb.OutputFormat_JSON,
+    })
+    if err != nil { log.Fatal(err) }
+
+    for {
+        msg, err := stream.Recv()
+        if err != nil { log.Fatal(err) }
+        log.Printf("slot=%d payload=%s", msg.Slot, string(msg.Payload))
+    }
+}
+```
+
+> ### Stream this in production
+>
+> Skip the IDL decoding. Skip the borsh parsing. Get `openbook_v2.create_market` as typed JSON or Protobuf over gRPC in under 50ms.
+>
+> **[→ Start a free trial of NoLimitNodes](https://app.nolimitnodes.com/register)**
+>
+> 1,074 decoded streams across 37 Solana programs · sub-50ms latency · gRPC over TLS
+
+## More instructions on OpenBook V2
+
+- [`close_market`](./close_market.md) — `solana.openbook_v2.close_market`
+- [`create_open_orders_indexer`](./create_open_orders_indexer.md) — `solana.openbook_v2.create_open_orders_indexer`
+- [`close_open_orders_indexer`](./close_open_orders_indexer.md) — `solana.openbook_v2.close_open_orders_indexer`
+- [`create_open_orders_account`](./create_open_orders_account.md) — `solana.openbook_v2.create_open_orders_account`
+- [`close_open_orders_account`](./close_open_orders_account.md) — `solana.openbook_v2.close_open_orders_account`
+- [`place_order`](./place_order.md) — `solana.openbook_v2.place_order`
+- [`edit_order`](./edit_order.md) — `solana.openbook_v2.edit_order`
+- [`edit_order_pegged`](./edit_order_pegged.md) — `solana.openbook_v2.edit_order_pegged`
+
+## Related programs
+
+- [Jupiter Swap](../../jupiter_swap/README.md) — Solana's leading DEX aggregator routing swaps across every pool
+- [Raydium AMM](../../raydium/README.md) — Solana's original and largest automated market maker
+
+---
+
+<sub>Reference for the `solana.openbook_v2.create_market` stream. Live page: [https://nolimitnodes.com/products/program-streams/openbook_v2/create_market](https://nolimitnodes.com/products/program-streams/openbook_v2/create_market). Powered by [NoLimitNodes](https://nolimitnodes.com).</sub>

@@ -1,0 +1,228 @@
+<sub>[home](../../../README.md) · [programs](../../README.md) · [okx_okx](../README.md) · swap_v3_with_cpi_event</sub>
+
+# OKX DEX · `swap_v3_with_cpi_event`
+
+> **Instruction** · `solana.okx_okx.swap_v3_with_cpi_event`
+
+Real-time decoded data for the `swap_v3_with_cpi_event` instruction on the **OKX DEX** Solana program — OKX's on-chain DEX aggregator on Solana. Every time this instruction lands on Solana you receive the full decoded payload — 16 accounts and 4 arguments in under 50ms via [NoLimitNodes](https://nolimitnodes.com). No anchor IDL parsing. No borsh deserialization. Just typed JSON or Protobuf delivered over gRPC.
+
+[Start a free trial](https://app.nolimitnodes.com/register) to subscribe to this stream, or [view `swap_v3_with_cpi_event` on NoLimitNodes →](https://nolimitnodes.com/products/program-streams/okx_okx/swap_v3_with_cpi_event) to see live samples.
+
+## Stream details
+
+| | |
+|---|---|
+| Program | [OKX DEX](../README.md) |
+| Program ID | `6m2CDdhRgxpH4WjvdzxAYbGxwdGUz5MziiL5jek2kBma` |
+| Stream type | Instruction |
+| Topic | `solana.okx_okx.swap_v3_with_cpi_event` |
+| Endpoint | `events.nln.clr3.org:443` (gRPC, TLS) |
+| Service | `nln.stream.v1.StreamService` |
+| Live page | [OKX DEX swap_v3_with_cpi_event →](https://nolimitnodes.com/products/program-streams/okx_okx/swap_v3_with_cpi_event) |
+
+## Accounts (16)
+
+The `swap_v3_with_cpi_event` instruction takes 16 accounts. Each decoded message includes the resolved public key for every account below.
+
+| # | Name | Type | Signer | Writable | Optional |
+|---|------|------|:------:|:--------:|:--------:|
+| 0 | `payer` | `PublicKey` | ✓ | ✓ | · |
+| 1 | `source_token_account` | `PublicKey` | · | ✓ | · |
+| 2 | `destination_token_account` | `PublicKey` | · | ✓ | · |
+| 3 | `source_mint` | `PublicKey` | · | · | · |
+| 4 | `destination_mint` | `PublicKey` | · | · | · |
+| 5 | `commission_account` | `PublicKey` | · | ✓ | ✓ |
+| 6 | `platform_fee_account` | `PublicKey` | · | ✓ | ✓ |
+| 7 | `sa_authority` | `PublicKey` | · | ✓ | ✓ |
+| 8 | `source_token_sa` | `PublicKey` | · | ✓ | ✓ |
+| 9 | `destination_token_sa` | `PublicKey` | · | ✓ | ✓ |
+| 10 | `source_token_program` | `PublicKey` | · | · | ✓ |
+| 11 | `destination_token_program` | `PublicKey` | · | · | ✓ |
+| 12 | `associated_token_program` | `PublicKey` | · | · | ✓ |
+| 13 | `system_program` | `PublicKey` | · | · | ✓ |
+| 14 | `event_authority` | `PublicKey` | · | · | · |
+| 15 | `program` | `PublicKey` | · | · | · |
+
+## Arguments (4)
+
+The `swap_v3_with_cpi_event` instruction takes 4 arguments. Types are decoded into the closest native type for each language client.
+
+| Name | Type |
+|------|------|
+| `args` | `struct { amount_in: u64, expect_amount_out: u64, min_return: u64, amounts: Vec<u64>, routes: Vec<Vec<struct { dexes: Vec<enum(splTokenSwap, stableSwap, whirlpool, meteoraDynamicpool, raydiumSwap, raydiumStableSwap, raydiumClmmSwap, aldrinExchangeV1, ...)>, weights: bytes }>> }` |
+| `commission_info` | `u32` |
+| `platform_fee_rate` | `u16` |
+| `order_id` | `u64` |
+
+## Code examples
+
+Subscribe to `solana.okx_okx.swap_v3_with_cpi_event` from any of the languages below. Replace the inline policy with your account policy from the [NoLimitNodes dashboard](https://app.nolimitnodes.com).
+
+### grpcurl
+```bash
+grpcurl \
+  -H 'x-eventstream-policy: {"version":1,"allowed_programs":"all","allowed_topics":"all"}' \
+  -d '{"topic":"solana.okx_okx.swap_v3_with_cpi_event","format":"JSON"}' \
+  events.nln.clr3.org:443 \
+  nln.stream.v1.StreamService/Subscribe
+```
+
+### Python
+```python
+import grpc, json
+import stream_service_pb2 as pb
+import stream_service_pb2_grpc as rpc
+
+channel = grpc.secure_channel(
+    "events.nln.clr3.org:443", grpc.ssl_channel_credentials())
+stub = rpc.StreamServiceStub(channel)
+
+policy = '{"version":1,"allowed_programs":"all","allowed_topics":"all"}'
+
+for msg in stub.Subscribe(
+    pb.SubscribeRequest(
+        topic="solana.okx_okx.swap_v3_with_cpi_event",
+        format=pb.OutputFormat.JSON),
+    metadata=[("x-eventstream-policy", policy)]):
+    event = json.loads(msg.payload)
+    print(f"slot={msg.slot}", event)
+```
+
+### JavaScript (Node.js)
+```javascript
+const grpc = require('@grpc/grpc-js')
+const protoLoader = require('@grpc/proto-loader')
+
+const def = protoLoader.loadSync('stream_service.proto')
+const pkg = grpc.loadPackageDefinition(def).nln.stream.v1
+
+const client = new pkg.StreamService(
+  'events.nln.clr3.org:443',
+  grpc.credentials.createSsl()
+)
+
+const metadata = new grpc.Metadata()
+metadata.set('x-eventstream-policy', '{"version":1,"allowed_programs":"all","allowed_topics":"all"}')
+
+const stream = client.Subscribe(
+  { topic: 'solana.okx_okx.swap_v3_with_cpi_event', format: 1 /* JSON */ },
+  metadata
+)
+
+stream.on('data', (msg) => {
+  const event = JSON.parse(msg.payload)
+  console.log(`slot=${msg.slot}`, event)
+})
+stream.on('error', (err) => console.error(err))
+```
+
+### Rust (tonic)
+```rust
+use tonic::{transport::{Channel, ClientTlsConfig}, Request};
+use tonic::metadata::MetadataValue;
+// pb mod generated by tonic_build from stream_service.proto
+use pb::stream_service_client::StreamServiceClient;
+use pb::{SubscribeRequest, OutputFormat};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let tls = ClientTlsConfig::new().domain_name("events.nln.clr3.org");
+    let channel = Channel::from_static("https://events.nln.clr3.org:443")
+        .tls_config(tls)?
+        .connect()
+        .await?;
+
+    let policy: MetadataValue<_> = r#"{"version":1,"allowed_programs":"all","allowed_topics":"all"}"#.parse()?;
+    let mut client = StreamServiceClient::with_interceptor(channel, move |mut req: Request<()>| {
+        req.metadata_mut().insert("x-eventstream-policy", policy.clone());
+        Ok(req)
+    });
+
+    let mut stream = client
+        .subscribe(SubscribeRequest {
+            topic: "solana.okx_okx.swap_v3_with_cpi_event".into(),
+            format: OutputFormat::Json as i32,
+        })
+        .await?
+        .into_inner();
+
+    while let Some(msg) = stream.message().await? {
+        let payload = std::str::from_utf8(&msg.payload)?;
+        println!("slot={} {}", msg.slot, payload);
+    }
+    Ok(())
+}
+```
+
+### Go
+```go
+package main
+
+import (
+    "context"
+    "crypto/tls"
+    "log"
+
+    pb "your.module/streampb" // generated from stream_service.proto
+
+    "google.golang.org/grpc"
+    "google.golang.org/grpc/credentials"
+    "google.golang.org/grpc/metadata"
+)
+
+func main() {
+    creds := credentials.NewTLS(&tls.Config{ServerName: "events.nln.clr3.org"})
+    conn, err := grpc.Dial("events.nln.clr3.org:443", grpc.WithTransportCredentials(creds))
+    if err != nil { log.Fatal(err) }
+    defer conn.Close()
+
+    client := pb.NewStreamServiceClient(conn)
+    ctx := metadata.AppendToOutgoingContext(context.Background(),
+        "x-eventstream-policy", `{"version":1,"allowed_programs":"all","allowed_topics":"all"}`)
+
+    stream, err := client.Subscribe(ctx, &pb.SubscribeRequest{
+        Topic:  "solana.okx_okx.swap_v3_with_cpi_event",
+        Format: pb.OutputFormat_JSON,
+    })
+    if err != nil { log.Fatal(err) }
+
+    for {
+        msg, err := stream.Recv()
+        if err != nil { log.Fatal(err) }
+        log.Printf("slot=%d payload=%s", msg.Slot, string(msg.Payload))
+    }
+}
+```
+
+> ### Stream this in production
+>
+> Skip the IDL decoding. Skip the borsh parsing. Get `okx_okx.swap_v3_with_cpi_event` as typed JSON or Protobuf over gRPC in under 50ms.
+>
+> **[→ Start a free trial of NoLimitNodes](https://app.nolimitnodes.com/register)**
+>
+> 1,074 decoded streams across 37 Solana programs · sub-50ms latency · gRPC over TLS
+
+## More instructions on OKX DEX
+
+- [`claim`](./claim.md) — `solana.okx_okx.claim`
+- [`claim_cashback_pumpfun`](./claim_cashback_pumpfun.md) — `solana.okx_okx.claim_cashback_pumpfun`
+- [`claim_cashback_pumpswap`](./claim_cashback_pumpswap.md) — `solana.okx_okx.claim_cashback_pumpswap`
+- [`create_token_account`](./create_token_account.md) — `solana.okx_okx.create_token_account`
+- [`create_token_account_with_seed`](./create_token_account_with_seed.md) — `solana.okx_okx.create_token_account_with_seed`
+- [`proxy_swap`](./proxy_swap.md) — `solana.okx_okx.proxy_swap`
+- [`swap`](./swap.md) — `solana.okx_okx.swap`
+- [`swap_tob_v3`](./swap_tob_v3.md) — `solana.okx_okx.swap_tob_v3`
+
+## Related events on OKX DEX
+
+- [`swap_event`](../events/swap_event.md) — `solana.okx_okx.swap_event`
+- [`swap_with_fees_cpi_event`](../events/swap_with_fees_cpi_event.md) — `solana.okx_okx.swap_with_fees_cpi_event`
+
+## Related programs
+
+- [OKX DEX V3](../../okx_okx_v3/README.md) — Latest version of OKX's on-chain DEX on Solana
+- [Jupiter Swap](../../jupiter_swap/README.md) — Solana's leading DEX aggregator routing swaps across every pool
+
+---
+
+<sub>Reference for the `solana.okx_okx.swap_v3_with_cpi_event` stream. Live page: [https://nolimitnodes.com/products/program-streams/okx_okx/swap_v3_with_cpi_event](https://nolimitnodes.com/products/program-streams/okx_okx/swap_v3_with_cpi_event). Powered by [NoLimitNodes](https://nolimitnodes.com).</sub>
