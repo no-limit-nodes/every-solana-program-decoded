@@ -218,3 +218,15 @@ NoLimitNodes ingests every Solana block as it confirms, decodes every instructio
 ---
 
 <sub>Generated reference for the [NoLimitNodes](https://nolimitnodes.com) Solana program-streams catalogue. 37 programs · 1,074 streams · last generated 2026-04-18. MIT licensed.</sub>
+
+## Related repositories
+
+More open-source tools from NoLimitNodes:
+
+- [yellowstone-grpc-typescript-client](https://github.com/no-limit-nodes/yellowstone-grpc-typescript-client): Yellowstone gRPC client in TypeScript with filters, keepalive and reconnects
+- [solana-programs-data-streaming-reference](https://github.com/no-limit-nodes/solana-programs-data-streaming-reference): Solana streaming gRPC clients in seven languages
+- [hyperpipes-consumers](https://github.com/no-limit-nodes/hyperpipes-consumers): Read decoded Solana events from Kafka, Redpanda, Redis, NATS and ClickHouse
+- [solana-new-pool-alert-bot](https://github.com/no-limit-nodes/solana-new-pool-alert-bot): Detect new Raydium, Meteora, Orca and PumpSwap pools over Yellowstone gRPC
+- [solana-mev-data-reference](https://github.com/no-limit-nodes/solana-mev-data-reference): Definitions and a JSON Schema for Solana MEV, arbitrage and DEX data
+
+See [all NoLimitNodes repositories](https://github.com/no-limit-nodes).
